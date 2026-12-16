@@ -1,0 +1,4 @@
+build/
+data/*.csv
+data/*.tmp\ndata/parking.csv\ndata/violations.csv\ndata/fines.csv
+\n# Local test/demo data\ntest_data_phase3/\nsmoke_data*/\n
