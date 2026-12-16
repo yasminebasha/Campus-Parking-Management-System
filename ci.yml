@@ -1,0 +1,20 @@
+name: Build and test Campus Parking
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S . -B build
+      - name: Build project
+        run: cmake --build build --parallel 2
+      - name: Run automated tests
+        run: ctest --test-dir build --output-on-failure
