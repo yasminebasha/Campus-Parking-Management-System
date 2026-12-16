@@ -1,0 +1,99 @@
+@startuml CampusParking_ClassDiagram
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class User {
+  - userId: string
+  - fullName: string
+  - email: string
+  - phoneNumber: string
+  - passwordHash: string
+  + login(password): bool
+  + logout(): void
+  + getRole(): string
+  + canRecordViolations(): bool
+  + canApprovePermits(): bool
+  + canIssueFines(): bool
+}
+class Student
+class UniversityStaff
+class Security
+class ParkingAdministrator
+User <|-- Student
+User <|-- UniversityStaff
+UniversityStaff <|-- Security
+UniversityStaff <|-- ParkingAdministrator
+
+class Vehicle {
+  - vehicleId: string
+  - plateNumber: string
+  - make: string
+  - model: string
+  - color: string
+}
+class ParkingPermit
+class VisitorAuthorization
+class Authorization {
+  - id: string
+  - startDate: string
+  - endDate: string
+  + isValid(date): bool
+}
+Authorization <|-- ParkingPermit
+Authorization <|-- VisitorAuthorization
+
+class ParkingLot {
+  - lotId: string
+  - name: string
+  - capacity: int
+  + assign(plate): bool
+  + releaseByPlate(plate): bool
+  + getAvailableCount(): int
+}
+class ParkingSpace {
+  - spaceId: string
+  - occupied: bool
+  - plateNumber: string
+}
+ParkingLot *-- "0..*" ParkingSpace
+
+class GateAccessRecord
+class Violation
+class ParkingFine
+
+class UserController
+class VehicleController
+class PermitController
+class VisitorController
+class ParkingController
+class GateController
+class ViolationController
+class RecordsController
+class ConsoleView
+
+Student "1" -- "0..*" Vehicle : registers
+UniversityStaff "1" -- "0..*" VisitorAuthorization : registers
+Vehicle "1" -- "0..*" ParkingPermit
+Vehicle "1" -- "0..*" Violation
+Violation "1" -- "0..1" ParkingFine
+Vehicle "1" -- "0..*" GateAccessRecord
+note right of GateController
+  Corresponds to the GateSystem class
+  in the Phase 2 UML terminology.
+end note
+ConsoleView --> UserController
+ConsoleView --> VehicleController
+ConsoleView --> PermitController
+ConsoleView --> VisitorController
+ConsoleView --> GateController
+ConsoleView --> ViolationController
+ConsoleView --> RecordsController
+GateController --> ParkingController
+GateController --> PermitController
+GateController --> VisitorController
+GateController --> ViolationController
+RecordsController --> VehicleController
+RecordsController --> PermitController
+RecordsController --> VisitorController
+RecordsController --> ViolationController
+@enduml
